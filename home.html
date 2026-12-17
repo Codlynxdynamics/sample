@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codlynx Dynamics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="studio-page">
+    <canvas id="bgCanvas"></canvas>
+    <div class="ambient-glow glow-cyan"></div>
+    <div class="ambient-glow glow-violet"></div>
+
+    <!-- Travel Transition Overlay -->
+    <div id="travelOverlay" class="travel-overlay" aria-hidden="true">
+        <div class="travel-track">
+            <div class="travel-line"></div>
+            <div class="travel-beacon">✦</div>
+            <p class="travel-text" id="travelText">Moving across <span>Codlynx Dynamics</span>...</p>
+        </div>
+    </div>
+
+    <!-- Top Floating Dock Navigation -->
+    <header class="studio-header">
+        <div class="container header-shell" data-bot-box="nav" data-bot-msg="Hey! I'm Lynx-Bot. Tap my body anytime to ask 'What help can I do?' and chat with me!">
+            <a href="index.html" class="brand-mark">
+                <img
+                    src="logo.png"
+                    alt="Codlynx Dynamics"
+                    class="brand-logo"
+                    onerror="this.style.display='none';"
+                >
+                <div class="brand-text">
+                    <strong>Codlynx Dynamics</strong>
+                    <span>Zero Middlemen • Your Cost</span>
+                </div>
+            </a>
+
+            <nav aria-label="Studio Navigation">
+                <ul class="studio-nav" id="navLinks">
+                    <li><a href="#capabilities">Capabilities</a></li>
+                    <li><a href="#workflow">How We Work</a></li>
+                    <li><a href="#brief">Direct Brief</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#brief" class="btn-primary btn-compact">Start Direct</a>
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Split Editorial Hero + Interactive Cost Scope Planner -->
+        <section class="studio-hero reveal">
+            <div class="container hero-split">
+                <div class="hero-left" data-bot-box="hero" data-bot-msg="Here at Codlynx Dynamics, you deal directly with the builders—zero middlemen and completed at your cost!">
+                    <div class="mono-tag">CODLYNX DYNAMICS // DIRECT EXECUTION</div>
+                    <h1 class="display-heading">
+                        You Talk to the Builders.<br>
+                        <span>We Build at Your Cost.</span>
+                    </h1>
+                    <p class="lead-copy">
+                        Skip third-party middlemen, account managers, and inflated agency fees.
+                        Codlynx works with you one-on-one to deliver websites, backend systems,
+                        Android Studio apps, photography, and Canva posters &amp; banners tailored to your budget.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#brief" class="btn-primary">Send Your Budget &amp; Idea →</a>
+                        <a href="#capabilities" class="btn-secondary">Explore Capabilities</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick-Scope Planner Card -->
+                <aside class="hero-dossier" data-bot-box="planner" data-bot-msg="Tap a service and budget tier in the Planner—I'll sync it straight to your Direct Brief!" aria-label="Interactive Direct Scope Planner">
+                    <div class="dossier-top">
+                        <span class="status-pill"><i class="live-dot"></i> Interactive Cost Planner</span>
+                        <span class="mono-code">0 MIDDLEMEN</span>
+                    </div>
+
+                    <p class="planner-label">1. Tap what you want to build:</p>
+                    <div class="planner-pills" id="plannerServicePills">
+                        <button type="button" class="planner-pill active" data-plan-service="Website Development" data-plan-note="Responsive website, clean UI & direct hosting setup.">Web</button>
+                        <button type="button" class="planner-pill" data-plan-service="Backend Handling" data-plan-note="APIs, database integration, forms & reliable server logic.">Backend</button>
+                        <button type="button" class="planner-pill" data-plan-service="Android Studio App" data-plan-note="Native Android Studio app with smooth screens & API sync.">Android</button>
+                        <button type="button" class="planner-pill" data-plan-service="Canva Posters & Banners" data-plan-note="Photography paired with custom Canva posters & banners.">Canva &amp; Photo</button>
+                    </div>
+
+                    <p class="planner-label">2. Choose your budget comfort:</p>
+                    <div class="planner-pills" id="plannerBudgetPills">
+                        <button type="button" class="planner-pill active" data-plan-budget="Starter / Student Cost">Starter</button>
+                        <button type="button" class="planner-pill" data-plan-budget="Balanced Custom Budget">Custom</button>
+                        <button type="button" class="planner-pill" data-plan-budget="Complete Build Package">Full Build</button>
+                    </div>
+
+                    <div class="planner-output" id="plannerOutput">
+                        <div class="planner-out-row">
+                            <span>Selected Focus:</span>
+                            <strong id="planSummaryTitle">Website Development</strong>
+                        </div>
+                        <div class="planner-out-row">
+                            <span>Cost Approach:</span>
+                            <strong id="planSummaryBudget">Starter / Student Cost</strong>
+                        </div>
+                        <p id="planSummaryNote" class="planner-note">
+                            Responsive website, clean UI &amp; direct hosting setup—100% direct with Codlynx.
+                        </p>
+                    </div>
+
+                    <div class="dossier-footer">
+                        <button type="button" id="applyPlanBtn" class="btn-primary btn-full">
+                            Load Into Direct Brief ↓
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Bento Grid Capabilities -->
+        <section id="capabilities" class="studio-section reveal">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="mono-tag">01 // CAPABILITIES</span>
+                        <h2 class="section-heading">Everything Codlynx Delivers</h2>
+                    </div>
+                    <p class="section-note">
+                        Tap any tile to select it and jump straight to your direct brief.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Box 1: Website Development -->
+                    <article
+                        id="web-card"
+                        class="bento-tile tile-wide service-card"
+                        tabindex="0"
+                        role="button"
+                        data-service="web-backend"
+                        data-service-name="Website Development"
+                        data-bot-box="web"
+                        data-bot-msg="Website Development! Need a portfolio, landing page, or business site built at your cost? Click to select it."
+                    >
+                        <div class="tile-meta">
+                            <span class="tile-icon">🌐</span>
+                            <span class="mono-badge">WEB_DEV</span>
+                        </div>
+                        <h3>Website Development</h3>
+                        <p>
+                            Fast, modern, mobile-ready websites—from clean landing pages and business
+                            sites to personal portfolios and custom web interfaces.
+                        </p>
+                        <div class="tile-chips">
+                            <span>Responsive UI</span>
+                            <span>Portfolios &amp; Business Sites</span>
+                            <span>Clean Hosting Setup</span>
+                        </div>
+                    </article>
+
+                    <!-- Box 2: Backend Handling -->
+                    <article
+                        id="backend-card"
+                        class="bento-tile service-card"
+                        tabindex="0"
+                        role="button"
+                        data-service="web-backend"
+                        data-service-name="Backend Handling"
+                        data-bot-box="backend"
+                        data-bot-msg="Backend Handling! APIs, databases, forms, and server logic handled cleanly with zero middlemen."
+                    >
+                        <div class="tile-meta">
+                            <span class="tile-icon">⚙️</span>
+                            <span class="mono-badge">BACKEND</span>
+                        </div>
+                        <h3>Backend Handling</h3>
+                        <p>
+                            Structured APIs, database wiring, form processing, authentication, and
+                            reliable server-side logic that keeps your product running smoothly.
+                        </p>
+                        <div class="tile-chips">
+                            <span>APIs &amp; Databases</span>
+                            <span>Forms &amp; Logic</span>
+                        </div>
+                    </article>
+
+                    <!-- Box 3: Android Studio -->
+                    <article
+                        id="android-card"
+                        class="bento-tile service-card"
+                        tabindex="0"
+                        role="button"
+                        data-service="android"
+                        data-service-name="Android Studio App"
+                        data-bot-box="android"
+                        data-bot-msg="Android Studio Apps! Smooth screens and connected backend flows built around your budget."
+                    >
+                        <div class="tile-meta">
+                            <span class="tile-icon">📱</span>
+                            <span class="mono-badge">ANDROID_STUDIO</span>
+                        </div>
+                        <h3>Android Studio App Creation</h3>
+                        <p>
+                            Native Android apps crafted in Android Studio with smooth screens,
+                            practical workflows, and direct backend integration.
+                        </p>
+                        <div class="tile-chips">
+                            <span>Android Studio</span>
+                            <span>Connected Flows</span>
+                        </div>
+                    </article>
+
+                    <!-- Box 4: Canva & Photography -->
+                    <article
+                        id="canva-card"
+                        class="bento-tile tile-wide service-card"
+                        tabindex="0"
+                        role="button"
+                        data-service="canva-photo"
+                        data-service-name="Canva Posters & Banners"
+                        data-bot-box="canva"
+                        data-bot-msg="Canva & Photography! Posters, banners, and photography crafted to match your cost."
+                    >
+                        <div class="tile-meta">
+                            <span class="tile-icon">📸</span>
+                            <span class="mono-badge">CANVA + PHOTOGRAPHY</span>
+                        </div>
+                        <h3>Canva Posters, Banners &amp; Photography</h3>
+                        <p>
+                            Sharp visual presentation combining real photography with custom Canva
+                            posters, event banners, promotional creatives, and social graphics.
+                        </p>
+                        <div class="tile-chips">
+                            <span>Photography</span>
+                            <span>Canva Posters</span>
+                            <span>Digital &amp; Event Banners</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 3-Step Direct Process -->
+        <section id="workflow" class="studio-section reveal">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="mono-tag">02 // DIRECT WORKFLOW</span>
+                        <h2 class="section-heading">How a Project Moves Without Middlemen</h2>
+                    </div>
+                    <p class="section-note">Select a step to inspect how we keep things simple and affordable.</p>
+                </div>
+
+                <div class="workflow-board">
+                    <div class="step-selector" role="tablist" aria-label="Workflow Steps" data-bot-box="steps" data-bot-msg="Tap Step 01, 02, or 03 to see how Codlynx delivers at your cost!">
+                        <button type="button" class="step-tab active" data-step="1">
+                            <span class="step-index">Step 01</span>
+                            <strong>Share Idea &amp; Your Cost</strong>
+                        </button>
+                        <button type="button" class="step-tab" data-step="2">
+                            <span class="step-index">Step 02</span>
+                            <strong>Direct Plan &amp; Build</strong>
+                        </button>
+                        <button type="button" class="step-tab" data-step="3">
+                            <span class="step-index">Step 03</span>
+                            <strong>Review &amp; Handover</strong>
+                        </button>
+                    </div>
+
+                    <div class="step-display" id="stepDisplay" data-bot-box="step-stage" data-bot-msg="No third-party markup—your budget goes straight into building what you need.">
+                        <div class="step-display-header">
+                            <span class="mono-badge" id="stepBadge">STEP 01 // ZERO MIDDLEMEN</span>
+                            <span class="step-guarantee" id="stepGuarantee">Direct 1-on-1</span>
+                        </div>
+                        <h3 id="stepTitle">Tell Codlynx What You Need and What You Can Spend</h3>
+                        <p id="stepDesc">
+                            Message Codlynx directly on WhatsApp or Email with your goal and budget.
+                            Instead of rigid agency packages, we map out the smartest way to complete
+                            your work at your cost.
+                        </p>
+                        <div class="step-highlights" id="stepHighlights">
+                            <span>No third-party commission</span>
+                            <span>Clear scope before starting</span>
+                            <span>Honest timeline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Direct Brief & Cost Desk -->
+        <section id="brief" class="studio-section reveal">
+            <div class="container">
+                <div class="brief-shell">
+                    <div class="brief-info" data-bot-box="contact" data-bot-msg="Pick a budget preset or reach Codlynx directly via WhatsApp, Email, or Call!">
+                        <span class="mono-tag">03 // DIRECT BRIEF DESK</span>
+                        <h2>Let’s Complete Your Work at Your Cost</h2>
+                        <p>
+                            Pick a quick cost tag or type your own budget. Your message goes straight
+                            to Codlynx—zero middlemen involved.
+                        </p>
+
+                        <div class="preset-row" aria-label="Budget Presets">
+                            <button type="button" class="budget-chip" data-budget="Student / Starter Cost">Student / Starter</button>
+                            <button type="button" class="budget-chip" data-budget="Small Business / Custom Budget">Custom Budget</button>
+                            <button type="button" class="budget-chip" data-budget="Full Build (Code + Visuals)">Code + Visuals</button>
+                        </div>
+
+                        <div class="contact-cards">
+                            <a href="https://wa.me/916385303741?text=Hi%20Codlynx%20Dynamics%2C%20I%20want%20to%20talk%20directly%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="contact-tile">
+                                <span class="c-type">WHATSAPP DIRECT</span>
+                                <strong>+91 63853 03741 ↗</strong>
+                            </a>
+                            <a href="mailto:codlynxdynamics@gmail.com" class="contact-tile">
+                                <span class="c-type">EMAIL DIRECT</span>
+                                <strong>codlynxdynamics@gmail.com</strong>
+                            </a>
+                            <a href="tel:+916385303741" class="contact-tile">
+                                <span class="c-type">VOICE CALL</span>
+                                <strong>+91 63853 03741</strong>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form id="quickInquiryForm" class="brief-form" data-bot-box="form" data-bot-msg="Fill in your name, budget, and project notes—send straight on WhatsApp or Email!">
+                        <div class="field-row">
+                            <div class="form-group">
+                                <label for="clientName">Your Name</label>
+                                <input type="text" id="clientName" name="clientName" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetInput">Your Budget / Target Cost</label>
+                                <input type="text" id="budgetInput" name="budgetInput" placeholder="e.g. ₹1,500 – ₹5,000">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceSelect">What Do You Need?</label>
+                            <select id="serviceSelect" name="serviceSelect">
+                                <option value="Website Development">Website Development</option>
+                                <option value="Backend Handling">Backend Handling</option>
+                                <option value="Android Studio App">Android Studio App</option>
+                                <option value="Canva Posters & Banners">Canva Posters &amp; Banners</option>
+                                <option value="Photography">Photography</option>
+                                <option value="Complete Pack (Web/App + Canva & Photography)">Complete Pack (Web/App + Canva &amp; Photography)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="detailsInput">Project Summary</label>
+                            <textarea id="detailsInput" name="detailsInput" rows="4" placeholder="Tell Codlynx what you want to build, your deadline, or any reference ideas..."></textarea>
+                        </div>
+
+                        <div class="brief-actions">
+                            <button type="button" id="sendWhatsAppBtn" class="btn-primary">
+                                Send on WhatsApp →
+                            </button>
+                            <button type="submit" class="btn-secondary">
+                                Send via Email
+                            </button>
+                        </div>
+                        <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="studio-footer">
+        <div class="container footer-flex" data-bot-box="footer" data-bot-msg="Need to return to the Entry Gate or jump back to Direct Brief? I'm right here!">
+            <div>
+                <strong>Codlynx Dynamics</strong>
+                <p>Direct Interaction • Zero Third Party • Completed at Your Cost</p>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html" id="backToGateLink">Entry Gate</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#brief">Direct Brief</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Conversational Lynx-Bot (Single Bot Companion + Live Chat) -->
+    <aside id="guideBot" class="guide-bot" aria-label="Lynx-Bot Interactive Companion">
+        <section id="botChatDrawer" class="bot-chat-drawer" aria-hidden="true" aria-label="Chat With Lynx-Bot">
+            <header class="bot-chat-header">
+                <div>
+                    <span class="bot-tag"><i class="bot-online-dot"></i> LYNX-BOT LIVE CHAT</span>
+                    <strong id="botChatContext">What help can I do?</strong>
+                </div>
+                <button type="button" id="botChatClose" class="desk-close-btn" aria-label="Close Chat">✕</button>
+            </header>
+
+            <div class="desk-privacy-banner" role="note">
+                <span>🔒 Live session only — your chat is not stored.</span>
+            </div>
+
+            <div id="botChatMessages" class="desk-chat-messages" role="log" aria-live="polite"></div>
+
+            <div class="desk-chat-prompts" id="botChatPrompts">
+                <button type="button" class="desk-prompt-btn" data-bot-pick="Website Development">Website</button>
+                <button type="button" class="desk-prompt-btn" data-bot-pick="Backend Handling">Backend</button>
+                <button type="button" class="desk-prompt-btn" data-bot-pick="Android Studio App">Android App</button>
+                <button type="button" class="desk-prompt-btn" data-bot-pick="Canva Posters & Banners">Canva &amp; Photo</button>
+            </div>
+
+            <form id="botChatForm" class="desk-chat-input-row">
+                <input
+                    type="text"
+                    id="botChatInput"
+                    placeholder="What specific thing do you want to do?"
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-primary btn-compact">Send</button>
+            </form>
+        </section>
+
+        <div id="botDialogue" class="bot-dialogue" role="status" aria-live="polite">
+            <div class="bot-dialogue-head">
+                <span class="bot-tag"><i class="bot-online-dot"></i> LYNX-BOT</span>
+                <span id="botBoxLabel" class="bot-box-badge">STUDIO</span>
+            </div>
+            <p id="botText">What help can I do? Tap my body to chat with me!</p>
+            <div class="bot-quick-replies" id="botQuickReplies">
+                <button type="button" class="bot-reply-chip" data-bot-action="open-chat">Chat</button>
+                <button type="button" class="bot-reply-chip" data-bot-action="brief-overview">Brief</button>
+                <button type="button" class="bot-reply-chip" data-bot-action="toggle-mute">Hide Bubble</button>
+            </div>
+        </div>
+
+        <button type="button" id="botToggleBtn" class="bot-body-btn" title="Tap Lynx-Bot: What help can I do?" aria-label="Lynx-Bot — What help can I do?">
+            <span class="bot-rig">
+                <span class="bot-antenna">
+                    <i class="antenna-tip"></i>
+                </span>
+                <span class="bot-head">
+                    <span class="bot-visor">
+                        <i class="eye left-eye"></i>
+                        <i class="eye right-eye"></i>
+                    </span>
+                </span>
+                <span class="bot-torso-row">
+                    <span class="bot-arm arm-left"></span>
+                    <span class="bot-torso">
+                        <span class="torso-core"></span>
+                        <span class="bot-mouth"></span>
+                    </span>
+                    <span class="bot-arm arm-right"></span>
+                </span>
+                <span class="bot-base">
+                    <span class="base-thruster"></span>
+                </span>
+            </span>
+        </button>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>

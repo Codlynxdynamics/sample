@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codlynx Dynamics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gateway-page">
+    <canvas id="bgCanvas"></canvas>
+    <div class="ambient-glow glow-cyan"></div>
+    <div class="ambient-glow glow-violet"></div>
+    <div class="ambient-glow glow-amber"></div>
+
+    <!-- Travel Transition Overlay -->
+    <div id="travelOverlay" class="travel-overlay" aria-hidden="true">
+        <div class="travel-track">
+            <div class="travel-line"></div>
+            <div class="travel-beacon">✦</div>
+            <p class="travel-text" id="travelText">Traveling to <span>Codlynx Dynamics</span>...</p>
+        </div>
+    </div>
+
+    <main class="gateway-wrapper">
+        <div class="gateway-card" id="gatewayCard">
+            <div class="card-spotlight" id="cardSpotlight" aria-hidden="true"></div>
+
+            <div class="gateway-top-row">
+                <div class="gateway-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Codlynx Dynamics</span>
+                </div>
+                <span class="cost-pill">100% Direct • Zero Third Party</span>
+            </div>
+
+            <div class="gateway-hero-row">
+                <div class="gateway-logo-box">
+                    <div class="logo-halo"></div>
+                    <img
+                        src="logo.png"
+                        alt="Codlynx Dynamics Logo"
+                        class="gateway-logo"
+                        onerror="this.style.display='none'; document.getElementById('gatewayFallback').style.display='flex';"
+                    >
+                    <div id="gatewayFallback" class="logo-fallback" style="display: none;">CD</div>
+                </div>
+
+                <div class="gateway-copy">
+                    <h1 class="gateway-title">
+                        Direct Work. <span>At Your Cost.</span>
+                    </h1>
+                    <p class="gateway-subtitle">
+                        Talk directly with Codlynx—no middlemen, no third-party markups.
+                        Websites, backend handling, Android Studio apps, photography, and Canva posters
+                        &amp; banners completed around your budget.
+                    </p>
+                </div>
+            </div>
+
+            <div class="gateway-pillars">
+                <div class="mini-pill">🤝 Direct Interaction</div>
+                <div class="mini-pill">💸 Completed at Your Cost</div>
+                <div class="mini-pill">⚡ Web • Backend • Android • Canva • Photo</div>
+            </div>
+
+            <div class="intent-header">
+                <p class="intent-prompt">Pick your destination to jump straight to that section on Home:</p>
+                <span id="selectedRouteLabel" class="route-indicator">Destination: Full Studio</span>
+            </div>
+
+            <div class="intent-grid" id="intentGrid">
+                <button
+                    type="button"
+                    class="intent-btn"
+                    data-target="home.html?focus=web-card&service=web"
+                    data-route-name="Web & Backend"
+                    data-route-tip="Jumps to Website Development & Backend Handling on the Home page."
+                >
+                    <span class="intent-icon">🌐</span>
+                    <span class="intent-label">Web &amp; Backend</span>
+                    <span class="intent-sub">Jumps to Web &amp; Backend cards</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="intent-btn"
+                    data-target="home.html?focus=android-card&service=android"
+                    data-route-name="Android Studio App"
+                    data-route-tip="Jumps to the Android Studio App Creation section on the Home page."
+                >
+                    <span class="intent-icon">📱</span>
+                    <span class="intent-label">Android Studio App</span>
+                    <span class="intent-sub">Jumps to Android Studio card</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="intent-btn"
+                    data-target="home.html?focus=canva-card&service=canva-photo"
+                    data-route-name="Canva & Photography"
+                    data-route-tip="Jumps to Canva Posters, Banners & Photography on the Home page."
+                >
+                    <span class="intent-icon">📸</span>
+                    <span class="intent-label">Canva &amp; Photography</span>
+                    <span class="intent-sub">Jumps to Canva &amp; Photo card</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="intent-btn"
+                    data-target="home.html?focus=brief"
+                    data-route-name="Direct Brief & Cost"
+                    data-route-tip="Jumps straight to the Direct Brief Desk on the Home page."
+                >
+                    <span class="intent-icon">💬</span>
+                    <span class="intent-label">Talk With Codlynx</span>
+                    <span class="intent-sub">Jumps to Direct Brief Desk</span>
+                </button>
+            </div>
+
+            <div class="qr-showcase-row" aria-label="Quick QR Codes">
+                <div class="qr-card" id="qr360CardBox">
+                    <canvas id="qrCard360" class="qr-canvas" width="92" height="92" aria-label="360 Degree Card QR Code"></canvas>
+                    <div class="qr-meta">
+                        <span class="qr-badge">360° CARD &amp; DOWNLOAD</span>
+                        <strong>360° Card QR</strong>
+                        <p>Scan or open to spin the card in 360° &amp; download.</p>
+                        <div class="qr-btn-row">
+                            <button type="button" id="open360ModalBtn" class="qr-action-btn">360° View &amp; Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-card" id="qrWaCardBox">
+                    <canvas id="qrWhatsApp" class="qr-canvas" width="92" height="92" aria-label="WhatsApp Direct QR Code"></canvas>
+                    <div class="qr-meta">
+                        <span class="qr-badge qr-badge-green">DIRECT CHAT</span>
+                        <strong>WhatsApp QR</strong>
+                        <p>Scan to chat directly with Codlynx on WhatsApp.</p>
+                        <div class="qr-btn-row">
+                            <a
+                                href="https://wa.me/916385303741?text=Hi%20Codlynx%20Dynamics%2C%20I%20want%20to%20talk%20directly%20about%20a%20project."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="qr-action-btn"
+                            >Open WhatsApp ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gateway-bottom-bar">
+                <p id="routePreviewTip" class="route-preview-tip">
+                    Select any tile above to jump to that exact section on Home, or enter the full studio.
+                </p>
+
+                <div class="gateway-actions">
+                    <a href="home.html" id="enterStudioBtn" class="btn-primary btn-lg">
+                        <span id="enterBtnText">Enter Full Studio</span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+        <!-- 360° Card Viewer & Both-Sides Download Modal -->
+    <div id="card360Modal" class="card360-modal" aria-hidden="true" role="dialog" aria-label="360 Degree Card Viewer and Both-Sides Download">
+        <div class="card360-dialog card360-dialog-wide">
+            <div class="card360-head">
+                <div>
+                    <span class="qr-badge">360° CARD • FRONT &amp; BACK</span>
+                    <strong>Codlynx Dynamics — Official Company Card</strong>
+                </div>
+                <button type="button" id="close360ModalBtn" class="desk-close-btn" aria-label="Close 360 Card Viewer">✕</button>
+            </div>
+
+            <div class="card360-mode-bar">
+                <p class="card360-hint">Drag or slide to spin 360°, or switch to Both Sides.</p>
+                <div class="card360-mode-btns" role="group" aria-label="Card View Mode">
+                    <button type="button" id="mode360Btn" class="qr-action-btn active">360° Spin</button>
+                    <button type="button" id="modeBothSidesBtn" class="qr-action-btn">Both Sides</button>
+                </div>
+            </div>
+
+            <div class="card360-stage" id="card360Stage">
+                <div class="card360-object" id="card360Object" style="--rotY: 0deg;">
+                    <!-- FRONT SIDE -->
+                    <div class="card360-face card360-front">
+                        <div class="biz-card-top">
+                            <div class="biz-brand">
+                                <img
+                                    src="logo.png"
+                                    alt="Codlynx Dynamics Logo"
+                                    class="biz-logo"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                                >
+                                <span class="biz-logo-fallback" style="display: none;">CD</span>
+                                <div>
+                                    <span class="c360-top">CODLYNX DYNAMICS</span>
+                                    <p class="biz-tagline">Zero Middlemen • Built at Your Cost</p>
+                                </div>
+                            </div>
+                            <span class="biz-chip biz-chip-cyan">DIRECT EXECUTION</span>
+                        </div>
+
+                        <div class="biz-card-body-qr">
+                            <div class="biz-card-mid">
+                                <h3>Direct Builders. <span>Transparent Cost.</span></h3>
+                                <p>
+                                    One-on-one digital execution without agency markups—tailored directly to your budget.
+                                </p>
+                            </div>
+                            <!-- FRONT SIDE QR -->
+<div class="biz-qr-box biz-qr-cyan">
+    <img
+        id="cardFrontQrImg"
+        src="Codlynxdynamicsqr.png"
+        alt="Scan to Visit Site QR Code"
+        onerror="this.style.display='none'; document.getElementById('cardFrontQrFallback').style.display='block';"
+    >
+    <canvas id="cardFrontQrFallback" width="66" height="66" style="display:none;" aria-hidden="true"></canvas>
+    <span>SCAN TO VISIT SITE</span>
+</div>
+                        </div>
+
+                        <div class="biz-card-contact biz-card-contact-row">
+                            <span>📞 +91 63853 03741</span>
+                            <span>✉️ codlynxdynamics@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <!-- BACK SIDE -->
+                    <div class="card360-face card360-back">
+                        <div class="biz-card-top">
+                            <span class="c360-top c360-top-violet">WHAT WE DELIVER</span>
+                            <span class="biz-chip biz-chip-violet">YOUR BUDGET • YOUR CODE</span>
+                        </div>
+
+                        <div class="biz-card-body-qr">
+                            <ul class="biz-services-list">
+                                <li>🌐 Website Development &amp; Hosting Setup</li>
+                                <li>⚙️ Backend APIs, Databases &amp; Logic</li>
+                                <li>📱 Native Android Studio App Creation</li>
+                                <li>📸 Photography, Canva Posters &amp; Banners</li>
+                            </ul>
+                            <!-- BACK SIDE QR -->
+<div class="biz-qr-box biz-qr-green">
+    <img
+        id="cardBackQrImg"
+        src="whatsappqr.png"
+        alt="Scan to Chat Direct WhatsApp QR Code"
+        onerror="this.style.display='none'; document.getElementById('cardBackQrFallback').style.display='block';"
+    >
+    <canvas id="cardBackQrFallback" width="66" height="66" style="display:none;" aria-hidden="true"></canvas>
+    <span>SCAN TO CHAT DIRECT</span>
+</div>
+                        </div>
+
+                        <div class="biz-card-contact biz-card-contact-row">
+                            <span>💬 WhatsApp / Call: +91 63853 03741</span>
+                            <span>✉️ codlynxdynamics@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card360-controls" id="card360Controls">
+                <input type="range" id="card360Slider" min="-180" max="180" value="0" aria-label="360 Degree Rotation Angle">
+                <span id="card360AngleLabel" class="mono-code">0°</span>
+            </div>
+
+            <div class="card360-actions">
+                <button type="button" id="download360CardBtn" class="btn-primary btn-compact">Download Both Sides (PNG) ↓</button>
+                <button type="button" id="spin360AutoBtn" class="btn-secondary btn-compact">360° Spin</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
